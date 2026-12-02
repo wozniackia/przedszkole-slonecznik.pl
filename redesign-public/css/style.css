@@ -827,3 +827,171 @@ h1, h2, h3, h4, h6 {
 .gallery-grid--full {
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
 }
+
+/* ==========================================================================
+   Content-emphasis components (visual polish pass — buried-important-info
+   and prose-formatted document links/schedules upgraded to real components)
+   ========================================================================== */
+
+/* ---- document / form CTA button ---- */
+
+.btn-document {
+  background: var(--white);
+  color: var(--sage-dark);
+  border: 2px solid var(--sage);
+  box-shadow: none;
+}
+
+.btn-document:hover {
+  background: var(--sage);
+  color: var(--white);
+}
+
+/* ---- highlight badge (free / fee-waiver / important-fact callout) ---- */
+
+.highlight-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--cream-alt);
+  border-left: 5px solid var(--sage);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  margin: 0 0 1.1em;
+}
+
+.highlight-badge .icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.highlight-badge p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--sage-dark);
+}
+
+/* ---- daily schedule timeline (plan dnia) ---- */
+
+.schedule-list {
+  list-style: none;
+  margin: 0 0 1.6em;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.schedule-item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 11px 16px;
+  border-radius: var(--radius-md);
+}
+
+.schedule-item:nth-child(odd) {
+  background: var(--cream-alt);
+}
+
+.schedule-item time {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--sage-dark);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.schedule-item span {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 560px) {
+  .schedule-item {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+/* ---- weekly extra-activities grid (plan dnia) ---- */
+
+.weekday-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin: 0 0 1.6em;
+}
+
+.weekday-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.weekday-card h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  color: var(--gold-dark);
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.weekday-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* ---- inline free/paid tag (adaptacja-style comparison lists) ---- */
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 3px 12px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.tag-free {
+  background: var(--sage);
+  color: var(--white);
+}
+
+.tag-paid {
+  background: var(--cream-alt);
+  color: var(--ink-soft);
+  border: 1px solid var(--ink-soft);
+}
+
+.prose .tag-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prose .tag-list li {
+  margin: 0;
+}
+
+.prose .tag-list .tag {
+  display: block;
+  width: fit-content;
+}
