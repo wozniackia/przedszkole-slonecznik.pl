@@ -1271,3 +1271,70 @@ h1, h2, h3, h4, h6 {
   font-weight: 700;
   line-height: 1.4;
 }
+
+/* ---- contact map: icon-row info card + real embedded map, side by side ---- */
+
+.contact-map {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  margin: 0 0 1.6em;
+}
+
+.contact-map-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 30px 28px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+}
+
+.contact-map-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.contact-map-row .icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--cream-alt);
+  color: var(--sage-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.contact-map-row p,
+.contact-map-row a {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.contact-map-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  min-height: 320px;
+}
+
+.contact-map-frame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .contact-map {
+    grid-template-columns: 1fr;
+  }
+}
