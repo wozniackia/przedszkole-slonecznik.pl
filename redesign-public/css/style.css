@@ -459,12 +459,45 @@ h1, h2, h3, h4, h6 {
 .site-footer {
   background: var(--ink);
   color: rgba(255, 255, 255, 0.75);
-  padding-block: 22px;
+  padding-block: 44px 20px;
+  font-size: 0.9rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 28px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-col h4 {
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 0.95rem;
+  margin: 0 0 12px;
+}
+
+.footer-col p,
+.footer-col a {
+  display: block;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.88rem;
+  margin: 0 0 7px;
+  text-decoration: none;
+}
+
+.footer-col a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
   text-align: center;
+  padding-top: 18px;
   font-size: 0.85rem;
 }
 
-.site-footer a {
+.footer-bottom a {
   color: var(--gold);
   font-weight: 700;
 }
@@ -816,11 +849,15 @@ h1, h2, h3, h4, h6 {
   background: var(--cream-alt);
   border-radius: var(--radius-md);
   padding: 14px 18px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--sage-dark);
   text-align: center;
   display: block;
   transition: background 0.15s, color 0.15s;
+}
+
+.related-pages a::after {
+  content: " →";
 }
 
 .related-pages a:hover {
@@ -1121,4 +1158,75 @@ h1, h2, h3, h4, h6 {
 
 .chip .icon {
   font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   Marketing/conversion components (CTA banner for page-bottom conversion
+   prompts, stats strip for surfacing real credibility numbers that were
+   buried in prose)
+   ========================================================================== */
+
+.cta-banner {
+  background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.cta-banner h3 {
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  margin: 0 0 10px;
+  color: var(--white);
+}
+
+.cta-banner p {
+  margin: 0 0 22px;
+  opacity: 0.92;
+}
+
+.cta-banner-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-banner .btn-outline {
+  background: transparent;
+  border: 2px solid var(--white);
+  color: var(--white);
+  box-shadow: none;
+}
+
+.cta-banner .btn-outline:hover {
+  background: var(--white);
+  color: var(--sage-dark);
+}
+
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 32px auto 0;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-item .number {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  color: var(--gold-dark);
+}
+
+.stat-item .label {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-weight: 700;
 }
