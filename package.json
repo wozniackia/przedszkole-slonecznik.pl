@@ -1,0 +1,18 @@
+{
+  "name": "przedszkole-slonecznik-pl",
+  "private": true,
+  "version": "1.0.0",
+  "description": "przedszkole-slonecznik.pl — a direct 1:1 mirror of the live WordPress site (HTML/CSS/JS/images downloaded as-is), served as static assets on a Cloudflare Worker.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "diff": "node tools/visual-diff.mjs"
+  },
+  "devDependencies": {
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.65.2",
+    "pngjs": "^7.0.0",
+    "wrangler": "^4.86.0"
+  }
+}
