@@ -113,6 +113,7 @@ h1, h2, h3, h4, h6 {
 .main-nav > ul {
   list-style: none;
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 4px 15px;
   margin: 0;
@@ -120,8 +121,11 @@ h1, h2, h3, h4, h6 {
 }
 
 .main-nav a {
+  display: inline-flex;
+  align-items: center;
   font-weight: 700;
   font-size: 0.9rem;
+  line-height: 1;
   color: var(--ink);
   padding: 6px 2px;
   border-bottom: 3px solid transparent;
@@ -325,7 +329,7 @@ h1, h2, h3, h4, h6 {
 
 .quicklinks-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
   gap: 18px;
 }
 
@@ -996,4 +1000,125 @@ h1, h2, h3, h4, h6 {
 .prose .tag-list .tag {
   display: block;
   width: fit-content;
+}
+
+/* ==========================================================================
+   Prose-density components (breaking up long plain paragraph/list pages:
+   organizacja, mali-artysci, zajecia-dodatkowe, and any future page with
+   the same shape of content)
+   ========================================================================== */
+
+/* ---- info card: icon + title + description (named sub-programs, etc.) ---- */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 0 0 1.6em;
+}
+
+.info-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.info-card .icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--cream-alt);
+  color: var(--gold-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.info-card strong {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--sage-dark);
+  margin-bottom: 3px;
+}
+
+.info-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+/* ---- checklist: compact multi-column list of short feature phrases ---- */
+
+.checklist {
+  list-style: none;
+  margin: 0 0 1.6em;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px 20px;
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.checklist li::before {
+  content: "✓";
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--white);
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+/* ---- chip list: short enumerated items as pills (activity menus etc.) ---- */
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 1.6em;
+  padding: 0;
+  list-style: none;
+}
+
+.chip-list li {
+  margin: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  color: var(--sage-dark);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+}
+
+.chip-list li:nth-child(even) .chip {
+  background: var(--cream-alt);
+}
+
+.chip .icon {
+  font-size: 1.05rem;
 }
