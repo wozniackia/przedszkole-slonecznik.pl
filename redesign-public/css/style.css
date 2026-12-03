@@ -150,7 +150,7 @@ h1, h2, h3, h4, h6 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255, 252, 232, 0.35) 0%, rgba(255, 252, 232, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(255, 252, 232, 0.35) 0%, rgba(255, 252, 232, 0.8) 65%, rgba(255, 252, 232, 1) 100%);
 }
 
 .hero .container {
